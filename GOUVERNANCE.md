@@ -4,8 +4,8 @@
 
 Le catalogue est stocké dans PostgreSQL et se consulte en SQL ou dans Superset :
 
-- `catalogue_tables` : 17 entrées (nom, couche, emplacement, description, **lignage** `alimentee_par` / `produite_par`, présence de données personnelles, mesure RGPD, responsable, fréquence de mise à jour) ;
-- `catalogue_colonnes` : 64 colonnes décrites (type, description, indicateur de donnée personnelle).
+- `catalogue_tables` : 18 entrées (nom, couche, emplacement, description, **lignage** `alimentee_par` / `produite_par`, présence de données personnelles, mesure RGPD, responsable, fréquence de mise à jour) ;
+- `catalogue_colonnes` : 70 colonnes décrites (type, description, indicateur de donnée personnelle).
 
 Le fichier source est `governance/catalogue.sql` ; il est rejouable (`appliquer_gouvernance.bat`).
 
@@ -13,8 +13,8 @@ Lignage de bout en bout :
 
 ```
 Amazon Reviews 2023 → public.reviews → amazon.public.reviews (Kafka) → bronze.reviews → silver.reviews / silver.rejects
-   → gold.cube, gold.alertes → gold_mensuel, gold_produits, gold_alertes (Superset)
-   → monitoring_flux, monitoring_kpi (Grafana) ;  silver.reviews → models.sentiment (MLflow)
+   → gold.cube, gold.alertes, gold.features → gold_mensuel, gold_produits, gold_alertes (Superset)
+   → monitoring_flux, monitoring_kpi (Grafana) ;  gold.features → models.sentiment (MLflow)
 ```
 
 Requête utile : `SELECT nom, couche, donnees_personnelles FROM catalogue_tables ORDER BY couche;`
@@ -40,8 +40,8 @@ Limites : mots de passe en clair dans `.env` (un gestionnaire de secrets serait 
 |---|---|
 | Minimisation | Seules les colonnes utiles sont chargées ; images des avis écartées ; e-mails et téléphones masqués dans le titre et le texte avant la source (`load.py`) |
 | Pseudonymisation | `user_id` haché en SHA-256 avec sel **dans le connecteur Debezium** : Kafka, Bronze, Silver, Gold et les sorties ne contiennent que le pseudonyme. Le sel est dans `.env`, hors dépôt |
-| Limitation de la finalité | Données agrégées en Gold ; le modèle n'utilise aucun identifiant ; dashboards sans donnée individuelle |
-| Accès restreint | Compte `lecteur` sans accès à la table source ; Bronze et Silver ne sont accessibles qu'aux traitements Spark |
+| Limitation de la finalité | Données agrégées en Gold, sauf `gold.features` (texte des avis, sans `user_id`, réservée à l'entraînement et non exportée) ; le modèle n'utilise aucun identifiant ; dashboards sans donnée individuelle |
+| Accès restreint | Compte `lecteur` sans accès à la table source ; Bronze, Silver et `gold.features` ne sont accessibles qu'aux traitements Spark |
 | Transparence | Catalogue avec l'indicateur de donnée personnelle par table et par colonne |
 
 **Précision importante.** Une donnée pseudonymisée reste une donnée personnelle au sens du RGPD (elle n'est pas anonyme). La table source `public.reviews` conserve l'identifiant brut tel que fourni par le jeu de données public.
@@ -58,7 +58,7 @@ Procédure documentée, **non automatisée** dans ce projet :
    - `DELETE FROM delta.`/lake/bronze/reviews` WHERE value LIKE '%<pseudonyme>%';` ;
    - `VACUUM` sur ces tables pour effacer physiquement les anciennes versions (désactiver au préalable `spark.databricks.delta.retentionDurationCheck.enabled`).
 4. **Supprimer dans la source :** `DELETE FROM reviews WHERE user_id = '<identifiant>';`
-5. **Recalculer** Gold et les exports (DAG `chaine_avis_amazon`). Les agrégats ne contiennent pas de donnée individuelle.
+5. **Recalculer** Gold et les exports (DAG `chaine_avis_amazon`). Les agrégats ne contiennent pas de donnée individuelle ; `gold.features` est réécrite sans les avis supprimés, puis `VACUUM` sur `/lake/gold/features` pour effacer ses anciennes versions.
 6. **Kafka :** un message ne peut pas être supprimé individuellement ; voir les limites.
 
 ### Limites RGPD à mentionner dans le rapport

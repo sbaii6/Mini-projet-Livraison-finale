@@ -9,7 +9,7 @@ Architecture **Kappa** organisée en **médaillon** (Bronze, Silver, Gold) sur *
 
 ```
 JSONL ──> PostgreSQL ──Debezium (CDC)──> Kafka ──> Bronze ──> Silver ──> Gold ──┬─> Superset (dashboard métier)
-          (source)      user_id haché    (rétention ∞)  (brut)   (GE + dédup)  (cube, alertes) ├─> MLlib + MLflow (modèle)
+          (source)      user_id haché    (rétention ∞)  (brut)   (GE + dédup)  (cube, alertes, features) ├─> MLlib + MLflow (modèle)
                                                                                                 └─> Grafana (suivi du flux)
               Airflow orchestre : bronze → silver → gold → ML → export → métriques
               Gouvernance : catalogue, compte en lecture seule, RGPD
@@ -91,24 +91,26 @@ GOUVERNANCE.md   catalogue, sécurité, RGPD, procédure d'effacement
 | Bronze | 50 000 événements (Kafka, via Debezium) |
 | Silver | 49 917 avis (78 doublons, 5 textes ne contenant que des espaces, écartés par la règle de validité) ; 6 contrôles GE réussis |
 | Gold | cube de 127 854 lignes ; 10 produits en alerte |
-| Modèle (régression logistique) | AUC-PR 0,80 (hasard : 0,16) ; précision 0,66 ; rappel 0,86 ; F1 0,75 |
+| Variables du modèle | `gold.features` : 46 234 avis après le flux en direct (notes 3 écartées) ; 36 948 pour apprendre, 9 286 plus récents pour tester |
+| Régression logistique (retenue) | AUC-PR 0,80 (hasard : 0,16) ; AUC-ROC 0,95 ; précision 0,66 ; rappel 0,86 ; F1 0,75 |
+| Naive Bayes | AUC-PR 0,75 ; AUC-ROC 0,92 ; précision 0,63 ; rappel 0,80 ; F1 0,70 |
 | Rejeu Kappa | Silver v1 : 49 917 → v2 : 43 871 (règle « texte d'au moins 20 caractères ») |
 | DAG Airflow | 6 tâches, environ 11 minutes |
 | Flux en direct | 600 avis insérés pendant l'exécution, dont 300 doublons écartés ; Bronze 50 600, Silver 50 217 ; après recalcul de Gold : cube de 128 454 lignes, 9 produits en alerte |
 
 ## Gouvernance et RGPD
 
-Détails dans `GOUVERNANCE.md` : catalogue de 17 tables et 64 colonnes, compte en lecture seule, `user_id` haché (SHA-256 avec sel) dès Debezium, images écartées, e-mails et téléphones masqués, procédure d'effacement documentée.
+Détails dans `GOUVERNANCE.md` : catalogue de 18 tables et 70 colonnes, compte en lecture seule, `user_id` haché (SHA-256 avec sel) dès Debezium, images écartées, e-mails et téléphones masqués, procédure d'effacement documentée.
 Limite connue : la rétention illimitée de Kafka complique le droit à l'effacement.
 
 ## Limites
 
-Échantillon de 50 000 avis sur 4,6 M ; traitements par micro-lots (quasi temps réel) ; Airflow en mode standalone (SQLite, SequentialExecutor) ; modèle allégé (4 096 variables de texte, 10 itérations) à cause de la mémoire ; le modèle construit ses variables depuis Silver (pas de table de variables dans Gold).
+Échantillon de 50 000 avis sur 4,6 M ; traitements par micro-lots (quasi temps réel) ; Airflow en mode standalone (SQLite, SequentialExecutor) ; modèle allégé (4 096 variables de texte, 10 itérations) à cause de la mémoire ; le TF-IDF est calculé à l'entraînement, et non dans `gold.features`, car il doit être appris sur le jeu d'entraînement seulement.
 
 ## Équipe
 
 | Nom | Rôle | Contributions |
 |---|---|---|
 | Abderrahmane Sbaii | Ingestion, lakehouse, qualité | PostgreSQL, Debezium, Kafka, Bronze, Silver, Great Expectations |
-| Abderrahmane Sbaii, Issam Ariba | Analytics et ML | Gold (cube, alertes), modèles MLlib, MLflow |
+| Abderrahmane Sbaii, Issam Ariba | Analytics et ML | Gold (cube, alertes, features), modèles MLlib, MLflow |
 | Abderrahmane Sbaii, Issam Ariba | Orchestration, visualisation, gouvernance | Airflow, Superset, Grafana, catalogue, sécurité, RGPD |
