@@ -21,7 +21,7 @@ JSONL ──> PostgreSQL ──Debezium (CDC)──> Kafka ──> Bronze ──
 | Lakehouse | Spark 3.5 + Delta Lake 3.2 |
 | Qualité | Great Expectations 0.18 (6 contrôles à l'entrée de Silver) |
 | Analytics | Spark SQL (`GROUP BY CUBE`) |
-| ML | Spark MLlib (TF-IDF + régression logistique), suivi MLflow |
+| ML | Spark MLlib (TF-IDF ; régression logistique et Naive Bayes comparés), suivi MLflow |
 | Orchestration | Airflow 2.9 (DAG `chaine_avis_amazon`) |
 | Restitution | Superset (dashboard métier), Grafana (suivi du flux) |
 | Gouvernance | Catalogue SQL, compte `lecteur`, hachage de `user_id` |
@@ -61,11 +61,11 @@ Tous les ports sont publiés sur `127.0.0.1` uniquement.
    - **À la main :** `run_pipeline.bat` (Bronze et Silver), `run_gold.bat`, `run_ml.bat`, `run_export.bat`, `run_metrics.bat`.
 4. **Gouvernance** (après l'export, car les tables Gold doivent exister) : `appliquer_gouvernance.bat`. Il crée le catalogue de métadonnées et le compte en lecture seule `lecteur` (mot de passe ajouté à `.env`). Vérifier `lit_reviews = f` et `lit_gold = t`.
 5. **Restitution** (un service à la fois sur 8 Go) :
-   - Superset : `setup_superset.bat` (1re fois), puis http://127.0.0.1:8088. Installer le pilote : `docker compose exec -u root superset pip install psycopg2-binary`, puis `docker compose restart superset`. Connexion base : hôte `postgres`, port `5432`, base `amazon`, utilisateur `lecteur`, mot de passe `LECTEUR_PASSWORD`. Un export du dashboard est dans `superset/` (Settings, puis Import) s'il est présent ;
+   - Superset : `setup_superset.bat` (1re fois), puis http://127.0.0.1:8088. Installer le pilote : `docker compose exec -u root superset pip install psycopg2-binary`, puis `docker compose restart superset`. Connexion base : hôte `postgres`, port `5432`, base `amazon`, utilisateur `lecteur`, mot de passe `LECTEUR_PASSWORD`. Un export du dashboard est dans `superset/dashboard_satisfaction.zip` (page Dashboards, icône d'import en haut à droite ; saisir `LECTEUR_PASSWORD` si Superset le demande) ;
    - Grafana : `docker compose up -d --no-deps grafana`, puis http://127.0.0.1:3000 (tableau de bord provisionné, nécessite `LECTEUR_PASSWORD`) ;
    - MLflow : `docker compose up -d --no-deps mlflow`, puis http://127.0.0.1:5000.
 6. **Rejeu Kappa** (nouvelle règle appliquée en relisant Kafka depuis le début) : `run_replay.bat`.
-7. **Flux en direct :** `python load.py data\Video_Games.jsonl.gz --skip 50000 --limit 300 --live` dans une fenêtre et `run_live.bat` dans une autre (Ctrl+C pour arrêter).
+7. **Flux en direct :** `python load.py data\Video_Games.jsonl.gz --skip 50300 --limit 300 --live` dans une fenêtre et `run_live.bat` dans une autre (Ctrl+C pour arrêter). Ajouter 300 à `--skip` à chaque nouvel essai, sinon les avis déjà chargés sont écartés comme doublons. Pour mettre à jour Superset ensuite : `run_gold.bat`, puis `run_export.bat`.
 
 ## Structure du dépôt
 
@@ -76,6 +76,9 @@ jobs/        bronze, silver, quality (GE), transform (logique unique), gold, tra
 dags/        chaine_avis_amazon.py (DAG Airflow)
 governance/  catalogue.sql, securite.sql ; appliquer_gouvernance.py
 grafana/     source de données et tableau de bord provisionnés
+superset/    export du dashboard métier
+sample/      échantillon de 3 000 avis
+docs/        captures d'écran
 spark/       image Spark (Great Expectations, MLflow)
 GOUVERNANCE.md   catalogue, sécurité, RGPD, procédure d'effacement
 *.bat        commandes de lancement
@@ -86,12 +89,12 @@ GOUVERNANCE.md   catalogue, sécurité, RGPD, procédure d'effacement
 | Étape | Résultat |
 |---|---|
 | Bronze | 50 000 événements (Kafka, via Debezium) |
-| Silver | 49 917 avis (78 doublons, 5 textes vides écartés) ; 6 contrôles GE réussis |
+| Silver | 49 917 avis (78 doublons, 5 textes ne contenant que des espaces, écartés par la règle de validité) ; 6 contrôles GE réussis |
 | Gold | cube de 127 854 lignes ; 10 produits en alerte |
-| Modèle | AUC-PR 0,80 (hasard : 0,16) ; précision 0,66 ; rappel 0,86 ; F1 0,75 |
+| Modèle (régression logistique) | AUC-PR 0,80 (hasard : 0,16) ; précision 0,66 ; rappel 0,86 ; F1 0,75 |
 | Rejeu Kappa | Silver v1 : 49 917 → v2 : 43 871 (règle « texte d'au moins 20 caractères ») |
 | DAG Airflow | 6 tâches, environ 11 minutes |
-| Flux en direct | 600 avis insérés pendant l'exécution, Bronze 50 600, Silver 50 217 |
+| Flux en direct | 600 avis insérés pendant l'exécution, dont 300 doublons écartés ; Bronze 50 600, Silver 50 217 ; après recalcul de Gold : cube de 128 454 lignes, 9 produits en alerte |
 
 ## Gouvernance et RGPD
 
