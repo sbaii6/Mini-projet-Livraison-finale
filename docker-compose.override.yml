@@ -1,0 +1,63 @@
+services:
+  spark:
+    build: ./spark
+    image: projet-spark:2
+    user: root
+    working_dir: /app
+    command: ["python3", "/app/runner.py"]
+    depends_on: [kafka, mlflow]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./jobs:/app
+      - lake:/lake
+      - ivy:/ivy
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artifacts
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["mlflowdata:/mlflow"]
+
+  superset:
+    image: apache/superset:4.1.1
+    profiles: ["viz"]
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-}
+      SERVER_WORKER_AMOUNT: "1"
+    ports: ["127.0.0.1:8088:8088"]
+    volumes: ["supersetdata:/app/superset_home"]
+
+  airflow:
+    image: apache/airflow:2.9.3
+    profiles: ["orch"]
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__WORKERS: "1"
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - airflowdata:/opt/airflow/logs
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["viz"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      PG_PASSWORD: ${LECTEUR_PASSWORD}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - grafanadata:/var/lib/grafana
+
+volumes:
+  lake:
+  ivy:
+  mlflowdata:
+  supersetdata:
+  grafanadata:
+  airflowdata:

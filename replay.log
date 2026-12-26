@@ -1,0 +1,423 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /ivy/cache
+The jars for the packages stored in: /ivy/jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f4ad3e3c-e04a-4c3d-9089-a985d7a3a226;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.5 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 1009ms :: artifacts dl 26ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f4ad3e3c-e04a-4c3d-9089-a985d7a3a226
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/14ms)
+26/12/11 21:26:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 21:26:13 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 21:26:13 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:26:13 INFO SparkContext: Java version 11.0.24
+26/12/11 21:26:13 INFO ResourceUtils: ==============================================================
+26/12/11 21:26:13 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 21:26:13 INFO ResourceUtils: ==============================================================
+26/12/11 21:26:13 INFO SparkContext: Submitted application: bronze
+26/12/11 21:26:13 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 21:26:13 INFO ResourceProfile: Limiting resource is cpu
+26/12/11 21:26:13 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 21:26:13 INFO SecurityManager: Changing view acls to: root
+26/12/11 21:26:13 INFO SecurityManager: Changing modify acls to: root
+26/12/11 21:26:13 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 21:26:13 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 21:26:13 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/11 21:26:14 INFO Utils: Successfully started service 'sparkDriver' on port 36657.
+26/12/11 21:26:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 21:26:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 21:26:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 21:26:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 21:26:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 21:26:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-332a6f17-5055-475e-99eb-1bad6c8a1f9b
+26/12/11 21:26:14 INFO MemoryStore: MemoryStore started with capacity 720.0 MiB
+26/12/11 21:26:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 21:26:15 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 21:26:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at spark://d5a75b5b5dcf:36657/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at spark://d5a75b5b5dcf:36657/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://d5a75b5b5dcf:36657/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://d5a75b5b5dcf:36657/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://d5a75b5b5dcf:36657/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar at spark://d5a75b5b5dcf:36657/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://d5a75b5b5dcf:36657/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added JAR file:///ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://d5a75b5b5dcf:36657/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO Utils: Copying /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:26:15 INFO SparkContext: Added file file:///ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar at file:///ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:15 INFO Utils: Copying /ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar at file:///ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at file:///ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at file:///ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at file:///ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/11 21:26:16 INFO SparkContext: Added file file:///ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at file:///ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:16 INFO Utils: Copying /ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/11 21:26:17 INFO SparkContext: Added file file:///ivy/jars/org.lz4_lz4-java-1.8.0.jar at file:///ivy/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797024373105
+26/12/11 21:26:17 INFO Utils: Copying /ivy/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.lz4_lz4-java-1.8.0.jar
+26/12/11 21:26:17 INFO SparkContext: Added file file:///ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar at file:///ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797024373105
+26/12/11 21:26:17 INFO Utils: Copying /ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.xerial.snappy_snappy-java-1.1.10.5.jar
+26/12/11 21:26:17 INFO SparkContext: Added file file:///ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at file:///ivy/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797024373105
+26/12/11 21:26:17 INFO Utils: Copying /ivy/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.slf4j_slf4j-api-2.0.7.jar
+26/12/11 21:26:17 INFO SparkContext: Added file file:///ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at file:///ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:17 INFO Utils: Copying /ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/11 21:26:18 INFO SparkContext: Added file file:///ivy/jars/commons-logging_commons-logging-1.1.3.jar at file:///ivy/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: Copying /ivy/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/commons-logging_commons-logging-1.1.3.jar
+26/12/11 21:26:18 INFO Executor: Starting executor ID driver on host d5a75b5b5dcf
+26/12/11 21:26:18 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:26:18 INFO Executor: Java version 11.0.24
+26/12/11 21:26:18 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/11 21:26:18 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4356f7a2 for default.
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/org.lz4_lz4-java-1.8.0.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.lz4_lz4-java-1.8.0.jar
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/io.delta_delta-storage-3.2.1.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:26:18 INFO Executor: Fetching file:///ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:18 INFO Utils: /ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.slf4j_slf4j-api-2.0.7.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.slf4j_slf4j-api-2.0.7.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/commons-logging_commons-logging-1.1.3.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/commons-logging_commons-logging-1.1.3.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.xerial.snappy_snappy-java-1.1.10.5.jar
+26/12/11 21:26:19 INFO Executor: Fetching file:///ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: /ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:19 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO TransportClientFactory: Successfully created connection to d5a75b5b5dcf/172.20.0.4:36657 after 69 ms (0 ms spent in bootstraps)
+26/12/11 21:26:19 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp14727973008888547285.tmp
+26/12/11 21:26:19 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp14727973008888547285.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/11 21:26:19 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.commons_commons-pool2-2.11.1.jar to class loader default
+26/12/11 21:26:19 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:19 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp7305137594132497526.tmp
+26/12/11 21:26:20 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp7305137594132497526.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/11 21:26:20 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to class loader default
+26/12/11 21:26:20 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797024373105
+26/12/11 21:26:20 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp10210711459728309081.tmp
+26/12/11 21:26:21 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp10210711459728309081.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/11 21:26:21 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.hadoop_hadoop-client-api-3.3.4.jar to class loader default
+26/12/11 21:26:21 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:21 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp4210394959195702914.tmp
+26/12/11 21:26:21 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp4210394959195702914.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:26:21 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-spark_2.12-3.2.1.jar to class loader default
+26/12/11 21:26:21 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:21 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp8334373919378866465.tmp
+26/12/11 21:26:21 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp8334373919378866465.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:21 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.3.jar to class loader default
+26/12/11 21:26:21 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797024373105
+26/12/11 21:26:21 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp737006596715817918.tmp
+26/12/11 21:26:21 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp737006596715817918.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/commons-logging_commons-logging-1.1.3.jar
+26/12/11 21:26:21 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/commons-logging_commons-logging-1.1.3.jar to class loader default
+26/12/11 21:26:21 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797024373105
+26/12/11 21:26:21 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp17402865699416529312.tmp
+26/12/11 21:26:21 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp17402865699416529312.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.kafka_kafka-clients-3.4.1.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp3595153254465905227.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp3595153254465905227.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.slf4j_slf4j-api-2.0.7.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.slf4j_slf4j-api-2.0.7.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp6489862446287919273.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp6489862446287919273.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.antlr_antlr4-runtime-4.9.3.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp15946704806344587816.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp15946704806344587816.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/io.delta_delta-storage-3.2.1.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp5703538687089611352.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp5703538687089611352.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.xerial.snappy_snappy-java-1.1.10.5.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.xerial.snappy_snappy-java-1.1.10.5.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp2746938433812581839.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp2746938433812581839.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp9770084799562265786.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp9770084799562265786.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.lz4_lz4-java-1.8.0.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/org.lz4_lz4-java-1.8.0.jar to class loader default
+26/12/11 21:26:22 INFO Executor: Fetching spark://d5a75b5b5dcf:36657/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797024373105
+26/12/11 21:26:22 INFO Utils: Fetching spark://d5a75b5b5dcf:36657/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp5603396076413646777.tmp
+26/12/11 21:26:22 INFO Utils: /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/fetchFileTemp5603396076413646777.tmp has been previously copied to /tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/11 21:26:22 INFO Executor: Adding file:/tmp/spark-b7d47810-3c5a-4f88-a8a5-2ac551251cbc/userFiles-e55b3d33-880c-405a-983f-3114762b975f/com.google.code.findbugs_jsr305-3.0.0.jar to class loader default
+26/12/11 21:26:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34233.
+26/12/11 21:26:22 INFO NettyBlockTransferService: Server created on d5a75b5b5dcf:34233
+26/12/11 21:26:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 21:26:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d5a75b5b5dcf, 34233, None)
+26/12/11 21:26:22 INFO BlockManagerMasterEndpoint: Registering block manager d5a75b5b5dcf:34233 with 720.0 MiB RAM, BlockManagerId(driver, d5a75b5b5dcf, 34233, None)
+26/12/11 21:26:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d5a75b5b5dcf, 34233, None)
+26/12/11 21:26:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d5a75b5b5dcf, 34233, None)
+26/12/11 21:26:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/11 21:26:30 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/11 21:26:51 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+LIGNES BRONZE : 50000
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /ivy/cache
+The jars for the packages stored in: /ivy/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-ec7ef50c-e051-422e-930c-bb8d6d79ea72;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 295ms :: artifacts dl 10ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-ec7ef50c-e051-422e-930c-bb8d6d79ea72
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/11ms)
+26/12/11 21:27:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+/usr/local/lib/python3.8/dist-packages/google/auth/__init__.py:52: FutureWarning: You are using a Python version 3.8 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.8"), FutureWarning)
+/usr/local/lib/python3.8/dist-packages/google/oauth2/__init__.py:38: FutureWarning: You are using a Python version 3.8 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.8"), FutureWarning)
+/usr/local/lib/python3.8/dist-packages/google/auth/crypt/es.py:21: CryptographyDeprecationWarning: Python 3.8 is no longer supported by the Python core team and support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.8.
+  import cryptography.exceptions
+26/12/11 21:27:23 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 21:27:23 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:27:23 INFO SparkContext: Java version 11.0.24
+26/12/11 21:27:24 INFO ResourceUtils: ==============================================================
+26/12/11 21:27:24 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 21:27:24 INFO ResourceUtils: ==============================================================
+26/12/11 21:27:24 INFO SparkContext: Submitted application: silver
+26/12/11 21:27:24 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 21:27:24 INFO ResourceProfile: Limiting resource is cpu
+26/12/11 21:27:24 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 21:27:24 INFO SecurityManager: Changing view acls to: root
+26/12/11 21:27:24 INFO SecurityManager: Changing modify acls to: root
+26/12/11 21:27:24 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 21:27:24 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 21:27:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/11 21:27:24 INFO Utils: Successfully started service 'sparkDriver' on port 43889.
+26/12/11 21:27:24 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 21:27:24 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 21:27:24 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 21:27:24 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 21:27:25 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 21:27:25 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-37d6633e-2a5f-47dc-806e-4ddfcfd9b8cf
+26/12/11 21:27:25 INFO MemoryStore: MemoryStore started with capacity 720.0 MiB
+26/12/11 21:27:25 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 21:27:25 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 21:27:25 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 21:27:25 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at spark://d5a75b5b5dcf:43889/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at spark://d5a75b5b5dcf:43889/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO SparkContext: Added JAR file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://d5a75b5b5dcf:43889/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: Copying /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:27:25 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: Copying /ivy/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:27:25 INFO SparkContext: Added file file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: Copying /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:27:25 INFO Executor: Starting executor ID driver on host d5a75b5b5dcf
+26/12/11 21:27:25 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:27:25 INFO Executor: Java version 11.0.24
+26/12/11 21:27:25 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/11 21:27:25 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@28e22be2 for default.
+26/12/11 21:27:25 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:27:25 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: /ivy/jars/io.delta_delta-storage-3.2.1.jar has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:27:25 INFO Executor: Fetching file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO Utils: /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:27:25 INFO Executor: Fetching spark://d5a75b5b5dcf:43889/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:25 INFO TransportClientFactory: Successfully created connection to d5a75b5b5dcf/172.20.0.4:43889 after 64 ms (0 ms spent in bootstraps)
+26/12/11 21:27:25 INFO Utils: Fetching spark://d5a75b5b5dcf:43889/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp14273842506215021862.tmp
+26/12/11 21:27:26 INFO Utils: /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp14273842506215021862.tmp has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:27:26 INFO Executor: Adding file:/tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-storage-3.2.1.jar to class loader default
+26/12/11 21:27:26 INFO Executor: Fetching spark://d5a75b5b5dcf:43889/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024443944
+26/12/11 21:27:26 INFO Utils: Fetching spark://d5a75b5b5dcf:43889/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp14176190472897719977.tmp
+26/12/11 21:27:26 INFO Utils: /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp14176190472897719977.tmp has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:27:26 INFO Executor: Adding file:/tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/io.delta_delta-spark_2.12-3.2.1.jar to class loader default
+26/12/11 21:27:26 INFO Executor: Fetching spark://d5a75b5b5dcf:43889/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024443944
+26/12/11 21:27:26 INFO Utils: Fetching spark://d5a75b5b5dcf:43889/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp5050951310577819659.tmp
+26/12/11 21:27:26 INFO Utils: /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/fetchFileTemp5050951310577819659.tmp has been previously copied to /tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:27:26 INFO Executor: Adding file:/tmp/spark-19a353ed-6876-4de6-bee5-f9a1e2e35211/userFiles-fe53e336-630f-4151-aecc-95b33473edf3/org.antlr_antlr4-runtime-4.9.3.jar to class loader default
+26/12/11 21:27:26 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42543.
+26/12/11 21:27:26 INFO NettyBlockTransferService: Server created on d5a75b5b5dcf:42543
+26/12/11 21:27:26 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 21:27:26 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d5a75b5b5dcf, 42543, None)
+26/12/11 21:27:26 INFO BlockManagerMasterEndpoint: Registering block manager d5a75b5b5dcf:42543 with 720.0 MiB RAM, BlockManagerId(driver, d5a75b5b5dcf, 42543, None)
+26/12/11 21:27:26 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d5a75b5b5dcf, 42543, None)
+26/12/11 21:27:26 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d5a75b5b5dcf, 42543, None)
+26/12/11 21:27:41 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/11 21:27:42 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/11 21:27:55 WARN CacheManager: Asked to cache already cached data.
+Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 133.62it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 104.21it/s]Calculating Metrics:  50%|█████     | 4/8 [00:05<00:05,  1.43s/it] Calculating Metrics:  50%|█████     | 4/8 [00:05<00:05,  1.43s/it]Calculating Metrics:  50%|█████     | 4/8 [00:05<00:05,  1.43s/it]Calculating Metrics:  62%|██████▎   | 5/8 [00:05<00:04,  1.43s/it]Calculating Metrics:  62%|██████▎   | 5/8 [00:05<00:04,  1.43s/it]Calculating Metrics:  88%|████████▊ | 7/8 [00:06<00:00,  1.33it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:06<00:00,  1.33it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:06<00:00,  1.33it/s]Calculating Metrics: 100%|██████████| 8/8 [00:06<00:00,  1.51it/s]Calculating Metrics: 100%|██████████| 8/8 [00:06<00:00,  1.51it/s]Calculating Metrics: 100%|██████████| 8/8 [00:06<00:00,  1.51it/s]Calculating Metrics: 100%|██████████| 8/8 [00:06<00:00,  1.51it/s]Calculating Metrics: 100%|██████████| 8/8 [00:06<00:00,  1.25it/s]
+Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 263.76it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 175.44it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.98it/s] Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.98it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.98it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 32.98it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 32.98it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 32.98it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 32.98it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 13.35it/s]
+Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 213.96it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 144.59it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.94it/s] Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.94it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 32.94it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 32.94it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 32.94it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 32.94it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 32.94it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.13it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 13.27it/s]
+Calculating Metrics:   0%|          | 0/11 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/11 [00:00<?, ?it/s]Calculating Metrics:  18%|█▊        | 2/11 [00:00<00:00, 218.36it/s]Calculating Metrics:  18%|█▊        | 2/11 [00:00<00:00, 105.59it/s]Calculating Metrics:  36%|███▋      | 4/11 [00:00<00:00, 30.67it/s] Calculating Metrics:  36%|███▋      | 4/11 [00:00<00:00, 30.67it/s]Calculating Metrics:  36%|███▋      | 4/11 [00:00<00:00, 30.67it/s]Calculating Metrics:  55%|█████▍    | 6/11 [00:00<00:00, 30.67it/s]Calculating Metrics:  55%|█████▍    | 6/11 [00:00<00:00, 30.67it/s]Calculating Metrics:  82%|████████▏ | 9/11 [00:00<00:00, 19.18it/s]Calculating Metrics:  82%|████████▏ | 9/11 [00:00<00:00, 19.18it/s]Calculating Metrics:  82%|████████▏ | 9/11 [00:00<00:00, 19.18it/s]Calculating Metrics: 100%|██████████| 11/11 [00:00<00:00, 19.18it/s]Calculating Metrics: 100%|██████████| 11/11 [00:00<00:00, 19.18it/s]Calculating Metrics: 100%|██████████| 11/11 [00:00<00:00, 19.18it/s]Calculating Metrics: 100%|██████████| 11/11 [00:00<00:00, 14.50it/s]
+Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 257.00it/s]Calculating Metrics:  25%|██▌       | 2/8 [00:00<00:00, 169.76it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 30.36it/s] Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 30.36it/s]Calculating Metrics:  50%|█████     | 4/8 [00:00<00:00, 30.36it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 30.36it/s]Calculating Metrics:  62%|██████▎   | 5/8 [00:00<00:00, 30.36it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 30.36it/s]Calculating Metrics:  88%|████████▊ | 7/8 [00:00<00:00, 30.36it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.11it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.11it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.11it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 12.11it/s]Calculating Metrics: 100%|██████████| 8/8 [00:00<00:00, 13.19it/s]
+Calculating Metrics:   0%|          | 0/12 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/12 [00:00<?, ?it/s]Calculating Metrics:  17%|█▋        | 2/12 [00:00<00:00, 218.82it/s]Calculating Metrics:  17%|█▋        | 2/12 [00:00<00:00, 121.74it/s]Calculating Metrics:  33%|███▎      | 4/12 [00:00<00:00, 15.37it/s] Calculating Metrics:  33%|███▎      | 4/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  33%|███▎      | 4/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  50%|█████     | 6/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  50%|█████     | 6/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  67%|██████▋   | 8/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  67%|██████▋   | 8/12 [00:00<00:00, 15.37it/s]Calculating Metrics:  92%|█████████▏| 11/12 [00:00<00:00, 12.68it/s]Calculating Metrics:  92%|█████████▏| 11/12 [00:00<00:00, 12.68it/s]Calculating Metrics:  92%|█████████▏| 11/12 [00:00<00:00, 12.68it/s]Calculating Metrics: 100%|██████████| 12/12 [00:01<00:00, 12.68it/s]Calculating Metrics: 100%|██████████| 12/12 [00:01<00:00, 12.68it/s]Calculating Metrics: 100%|██████████| 12/12 [00:01<00:00, 12.68it/s]Calculating Metrics: 100%|██████████| 12/12 [00:01<00:00,  9.66it/s]
+CONTROLE : ('user_id non nul', True, 0)
+CONTROLE : ('parent_asin non nul', True, 0)
+CONTROLE : ('rating non nul', True, 0)
+CONTROLE : ('rating entre 1 et 5', True, 0)
+CONTROLE : ('date non nulle', True, 0)
+CONTROLE : ('texte non vide', False, 6066)
+LIGNES SILVER _v2 : 43871
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /ivy/cache
+The jars for the packages stored in: /ivy/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9a5aa86e-ba48-4c01-80ec-c306631e1993;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 618ms :: artifacts dl 38ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-9a5aa86e-ba48-4c01-80ec-c306631e1993
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/31ms)
+26/12/11 21:28:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 21:28:46 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 21:28:46 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:28:46 INFO SparkContext: Java version 11.0.24
+26/12/11 21:28:46 INFO ResourceUtils: ==============================================================
+26/12/11 21:28:46 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 21:28:46 INFO ResourceUtils: ==============================================================
+26/12/11 21:28:46 INFO SparkContext: Submitted application: compare
+26/12/11 21:28:46 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 21:28:46 INFO ResourceProfile: Limiting resource is cpu
+26/12/11 21:28:46 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 21:28:46 INFO SecurityManager: Changing view acls to: root
+26/12/11 21:28:46 INFO SecurityManager: Changing modify acls to: root
+26/12/11 21:28:46 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 21:28:46 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 21:28:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/11 21:28:47 INFO Utils: Successfully started service 'sparkDriver' on port 38335.
+26/12/11 21:28:47 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 21:28:47 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 21:28:47 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 21:28:47 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 21:28:47 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 21:28:47 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ec2d2eab-624a-4e26-9502-32725294db59
+26/12/11 21:28:47 INFO MemoryStore: MemoryStore started with capacity 720.0 MiB
+26/12/11 21:28:47 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 21:28:47 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 21:28:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 21:28:48 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at spark://d5a75b5b5dcf:38335/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO SparkContext: Added JAR file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at spark://d5a75b5b5dcf:38335/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO SparkContext: Added JAR file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://d5a75b5b5dcf:38335/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar at file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: Copying /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:28:48 INFO SparkContext: Added file file:///ivy/jars/io.delta_delta-storage-3.2.1.jar at file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: Copying /ivy/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:28:48 INFO SparkContext: Added file file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: Copying /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:28:48 INFO Executor: Starting executor ID driver on host d5a75b5b5dcf
+26/12/11 21:28:48 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 21:28:48 INFO Executor: Java version 11.0.24
+26/12/11 21:28:48 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/11 21:28:48 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@69464654 for default.
+26/12/11 21:28:48 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: /ivy/jars/io.delta_delta-spark_2.12-3.2.1.jar has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:28:48 INFO Executor: Fetching file:///ivy/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: /ivy/jars/io.delta_delta-storage-3.2.1.jar has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:28:48 INFO Executor: Fetching file:///ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: /ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:28:48 INFO Executor: Fetching spark://d5a75b5b5dcf:38335/jars/io.delta_delta-storage-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO TransportClientFactory: Successfully created connection to d5a75b5b5dcf/172.20.0.4:38335 after 82 ms (0 ms spent in bootstraps)
+26/12/11 21:28:48 INFO Utils: Fetching spark://d5a75b5b5dcf:38335/jars/io.delta_delta-storage-3.2.1.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp7531793070109281916.tmp
+26/12/11 21:28:48 INFO Utils: /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp7531793070109281916.tmp has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-storage-3.2.1.jar
+26/12/11 21:28:48 INFO Executor: Adding file:/tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-storage-3.2.1.jar to class loader default
+26/12/11 21:28:48 INFO Executor: Fetching spark://d5a75b5b5dcf:38335/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: Fetching spark://d5a75b5b5dcf:38335/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp11269642384748426421.tmp
+26/12/11 21:28:48 INFO Utils: /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp11269642384748426421.tmp has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/11 21:28:48 INFO Executor: Adding file:/tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/org.antlr_antlr4-runtime-4.9.3.jar to class loader default
+26/12/11 21:28:48 INFO Executor: Fetching spark://d5a75b5b5dcf:38335/jars/io.delta_delta-spark_2.12-3.2.1.jar with timestamp 1797024526002
+26/12/11 21:28:48 INFO Utils: Fetching spark://d5a75b5b5dcf:38335/jars/io.delta_delta-spark_2.12-3.2.1.jar to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp12523789301826813831.tmp
+26/12/11 21:28:48 INFO Utils: /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/fetchFileTemp12523789301826813831.tmp has been previously copied to /tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-spark_2.12-3.2.1.jar
+26/12/11 21:28:48 INFO Executor: Adding file:/tmp/spark-8ca6ce71-43c9-4e43-a117-691b7f3a7135/userFiles-6a33f7e3-e357-456b-a767-fd1459b53ce5/io.delta_delta-spark_2.12-3.2.1.jar to class loader default
+26/12/11 21:28:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38357.
+26/12/11 21:28:48 INFO NettyBlockTransferService: Server created on d5a75b5b5dcf:38357
+26/12/11 21:28:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 21:28:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d5a75b5b5dcf, 38357, None)
+26/12/11 21:28:48 INFO BlockManagerMasterEndpoint: Registering block manager d5a75b5b5dcf:38357 with 720.0 MiB RAM, BlockManagerId(driver, d5a75b5b5dcf, 38357, None)
+26/12/11 21:28:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d5a75b5b5dcf, 38357, None)
+26/12/11 21:28:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d5a75b5b5dcf, 38357, None)
+26/12/11 21:29:03 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+REJEU Bronze v1 = 50000 | Bronze v2 (relu depuis Kafka) = 50000
+REJEU Silver v1 = 49917 | Silver v2 = 43871
+REJEU rejetés v1 = 5 | rejetés v2 = 6066
+REJEU taux négatifs v1 = 0.1328 | v2 = 0.1456
