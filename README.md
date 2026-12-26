@@ -109,6 +109,6 @@ Limite connue : la rétention illimitée de Kafka complique le droit à l'efface
 
 | Nom | Rôle | Contributions |
 |---|---|---|
-| … | Ingestion, lakehouse, qualité | … |
-| … | Analytics et ML | … |
-| … | Orchestration, visualisation, gouvernance | … |
+| Abderrahmane Sbaii | Ingestion, lakehouse, qualité | PostgreSQL, Debezium, Kafka, Bronze, Silver, Great Expectations |
+| Abderrahmane Sbaii, Issam Ariba | Analytics et ML | Gold (cube, alertes), modèles MLlib, MLflow |
+| Abderrahmane Sbaii, Issam Ariba | Orchestration, visualisation, gouvernance | Airflow, Superset, Grafana, catalogue, sécurité, RGPD |
