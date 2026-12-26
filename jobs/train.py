@@ -5,19 +5,14 @@ from pyspark.ml.classification import LogisticRegression, NaiveBayes
 from pyspark.ml.evaluation import BinaryClassificationEvaluator
 from pyspark.ml.feature import IDF, HashingTF, RegexTokenizer, StopWordsRemover, VectorAssembler
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, concat_ws, length, log1p, when
+from pyspark.sql.functions import col, when
 
 spark = SparkSession.builder.appName("train").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 
-# Feature engineering. La note sert uniquement à créer le label.
-data = (spark.read.format("delta").load("/lake/silver/reviews")
-        .where("rating <= 2 OR rating >= 4")
-        .withColumn("label", when(col("rating") <= 2, 1.0).otherwise(0.0))
-        .withColumn("texte", concat_ws(" ", "title", "review_text"))
-        .withColumn("longueur", log1p(length("texte")))
-        .withColumn("achat_verifie", col("verified").cast("double"))
-        .fillna(0.0, ["achat_verifie"]))
+# Variables préparées par gold.py (label, texte, longueur, achat_verifie).
+# Le TF-IDF reste ici : il doit être appris sur le jeu d'entraînement seulement.
+data = spark.read.format("delta").load("/lake/gold/features")
 
 # Découpage temporel : 80 % les plus anciens pour apprendre, 20 % récents pour tester
 coupure = data.approxQuantile("ts", [0.8], 0.001)[0]
@@ -65,8 +60,9 @@ for nom, (algo, params) in modeles.items():
         precision = vp / max(vp + fp, 1)
         rappel = vp / max(vp + fn, 1)
         metrics = {
-            "auc_pr": BinaryClassificationEvaluator(metricName="areaUnderPR").evaluate(pred),
-            "auc_roc": BinaryClassificationEvaluator(metricName="areaUnderROC").evaluate(pred),
+            # "probability" : les scores bruts de Naive Bayes ne sont pas comparables entre avis
+            "auc_pr": BinaryClassificationEvaluator(rawPredictionCol="probability", metricName="areaUnderPR").evaluate(pred),
+            "auc_roc": BinaryClassificationEvaluator(rawPredictionCol="probability", metricName="areaUnderROC").evaluate(pred),
             "precision": precision,
             "rappel": rappel,
             "f1": 2 * precision * rappel / max(precision + rappel, 1e-9),

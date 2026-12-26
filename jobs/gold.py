@@ -29,7 +29,19 @@ alertes = spark.sql("""
     FROM p WHERE nb_recents >= 5 AND taux_recent - taux_avant >= 0.2
 """)
 
-for name, df in [("cube", cube), ("alertes", alertes)]:
+# Variables du modèle : une ligne par avis, sans identifiant d'utilisateur.
+# La note sert uniquement à créer le label (les notes 3, neutres, sont écartées).
+features = spark.sql("""
+    SELECT parent_asin, ts,
+           CASE WHEN rating <= 2 THEN 1.0D ELSE 0.0D END AS label,
+           concat_ws(' ', title, review_text) AS texte,
+           log1p(length(concat_ws(' ', title, review_text))) AS longueur,
+           COALESCE(CAST(verified AS DOUBLE), 0.0D) AS achat_verifie
+    FROM silver
+    WHERE rating <= 2 OR rating >= 4
+""")
+
+for name, df in [("cube", cube), ("alertes", alertes), ("features", features)]:
     path = f"/lake/gold/{name}"
     df.write.format("delta").mode("overwrite").save(path)
     print(f"GOLD {name} :", spark.read.format("delta").load(path).count())
