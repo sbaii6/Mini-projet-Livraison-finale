@@ -54,6 +54,25 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - grafanadata:/var/lib/grafana
 
+  streamlit:
+    build: ./streamlit
+    image: projet-streamlit:1
+    user: root
+    profiles: ["viz"]
+    command: ["python3", "-m", "streamlit", "run", "/srv/app/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      LECTEUR_PASSWORD: ${LECTEUR_PASSWORD}
+      PYSPARK_SUBMIT_ARGS: "--driver-memory 1g pyspark-shell"
+    ports: ["127.0.0.1:8501:8501"]
+    volumes:
+      # Lecture seule, et uniquement le dossier des modèles (pas Bronze ni Silver)
+      - type: volume
+        source: lake
+        target: /lake/models
+        read_only: true
+        volume:
+          subpath: models
+
 volumes:
   lake:
   ivy:

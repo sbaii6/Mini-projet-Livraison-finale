@@ -23,9 +23,9 @@ Requête utile : `SELECT nom, couche, donnees_personnelles FROM catalogue_tables
 
 | Mesure | Mise en œuvre |
 |---|---|
-| Moindre privilège | Compte `lecteur` (lecture seule) utilisé par Superset et Grafana ; il ne voit que les tables Gold, monitoring et catalogue, **pas** `reviews` (vérifié par `has_table_privilege`) |
+| Moindre privilège | Compte `lecteur` (lecture seule) utilisé par Superset, Grafana et Streamlit ; il ne voit que les tables Gold, monitoring et catalogue, **pas** `reviews` (vérifié par `has_table_privilege`) |
 | Secrets | Mots de passe, sel de hachage et clé Superset dans `.env`, exclu de Git ; `env.example` sans valeur réelle |
-| Exposition réseau | Tous les ports publiés sur `127.0.0.1` uniquement (PostgreSQL, Kafka Connect, MLflow, Airflow, Superset, Grafana) ; Kafka et le service de lancement Spark ne sont pas publiés |
+| Exposition réseau | Tous les ports publiés sur `127.0.0.1` uniquement (PostgreSQL, Kafka Connect, MLflow, Airflow, Superset, Streamlit, Grafana) ; Kafka et le service de lancement Spark ne sont pas publiés |
 | Authentification | Comptes administrateur propres à Superset, Grafana et Airflow ; inscription libre désactivée dans Grafana |
 | Traçabilité | Historique des exécutions dans Airflow ; résultats des contrôles qualité conservés (`quality.results`) ; modèles et métriques versionnés dans MLflow |
 | Intégrité | Delta Lake (transactions) ; Kafka conserve le journal pour le rejeu |
@@ -41,7 +41,7 @@ Limites : mots de passe en clair dans `.env` (un gestionnaire de secrets serait 
 | Minimisation | Seules les colonnes utiles sont chargées ; images des avis écartées ; e-mails et téléphones masqués dans le titre et le texte avant la source (`load.py`) |
 | Pseudonymisation | `user_id` haché en SHA-256 avec sel **dans le connecteur Debezium** : Kafka, Bronze, Silver, Gold et les sorties ne contiennent que le pseudonyme. Le sel est dans `.env`, hors dépôt |
 | Limitation de la finalité | Données agrégées en Gold, sauf `gold.features` (texte des avis, sans `user_id`, réservée à l'entraînement et non exportée) ; le modèle n'utilise aucun identifiant ; dashboards sans donnée individuelle |
-| Accès restreint | Compte `lecteur` sans accès à la table source ; Bronze, Silver et `gold.features` ne sont accessibles qu'aux traitements Spark |
+| Accès restreint | Compte `lecteur` sans accès à la table source ; Bronze, Silver et `gold.features` ne sont accessibles qu'aux traitements Spark ; Streamlit lit seulement `/lake/models`, en lecture seule, et n'enregistre pas le texte saisi |
 | Transparence | Catalogue avec l'indicateur de donnée personnelle par table et par colonne |
 
 **Précision importante.** Une donnée pseudonymisée reste une donnée personnelle au sens du RGPD (elle n'est pas anonyme). La table source `public.reviews` conserve l'identifiant brut tel que fourni par le jeu de données public.
